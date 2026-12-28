@@ -124,10 +124,12 @@ This repo also ships as a Claude Code plugin published to the
   plugin is the install vehicle for Claude Code users.
 - `.github/workflows/release.yml` — after a release-please release
   creates a tag and the npm publish job succeeds, the
-  `update-marketplace` job calls `wyattjoh/claude-code-marketplace@v1`
-  to open a PR against the marketplace registry bumping
-  `opentui-testing`'s `version`, `source.ref`, and `source.sha`. That PR
-  is what makes the new release installable via
+  `update-marketplace` job calls the `wyattjoh/claude-code-marketplace`
+  action (pinned to a commit SHA, like every third-party action here;
+  keep the version in a trailing comment) to open a PR against the
+  marketplace registry bumping `opentui-testing`'s `version`,
+  `source.ref`, and `source.sha`. That PR is what makes the new release
+  installable via
   `/plugin install opentui-testing@wyattjoh-marketplace`.
 
 The marketplace action requires a pre-existing entry under
